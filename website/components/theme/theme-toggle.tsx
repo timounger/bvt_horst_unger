@@ -24,7 +24,7 @@ export default function ThemeToggle(): ReactElement {
       <button
         type="button"
         aria-label="Theme wechseln"
-        className="rounded-md p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+        className="rounded-md p-2 text-neutral-600 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800"
       >
         <Sun size={20} />
       </button>
@@ -40,7 +40,7 @@ export default function ThemeToggle(): ReactElement {
       onClick={() => setTheme(isDark ? "light" : "dark")}
       title={label}
       aria-label={label}
-      className="rounded-md p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+      className="rounded-md p-2 text-neutral-600 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800"
     >
       {isDark ? <Moon size={20} /> : <Sun size={20} />}
     </button>

@@ -18,18 +18,18 @@ export const metadata: Metadata = {
 };
 
 /** Shared Tailwind class string for the inline links on this page. */
-const linkClass = "inline-block py-1 text-brand-700 hover:underline dark:text-brand-300";
+const linkClass = "link-text inline-block py-1";
 /** Shared Tailwind class string for body paragraphs. */
-const textClass = "mt-4 text-slate-700 dark:text-slate-300";
+const textClass = "mt-4 text-neutral-700 dark:text-neutral-300";
 
 /** Renders the legal notice (Impressum) page. */
 export default function ImpressumPage(): ReactElement {
   return (
     <section className="py-16">
       <div className="container-page max-w-3xl">
-        <h1 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl">Impressum</h1>
+        <h1 className="text-4xl font-bold tracking-tight text-neutral-900 dark:text-white sm:text-5xl">Impressum</h1>
 
-        <h2 className="mt-10 text-2xl font-semibold text-slate-900 dark:text-white">Angaben gemäß § 5 DDG</h2>
+        <h2 className="mt-10 text-2xl font-semibold text-neutral-900 dark:text-white">Angaben gemäß § 5 DDG</h2>
         <p className={textClass}>
           {SITE.legalName}
           <br />
@@ -64,7 +64,7 @@ export default function ImpressumPage(): ReactElement {
           <strong>Steuernummer:</strong> {SITE.taxNumber}
         </p>
 
-        <h2 className="mt-10 text-2xl font-semibold text-slate-900 dark:text-white">Datenschutz</h2>
+        <h2 className="mt-10 text-2xl font-semibold text-neutral-900 dark:text-white">Datenschutz</h2>
         <p className={textClass}>
           Informationen zur Verarbeitung personenbezogener Daten finden Sie in der{" "}
           <Link href="/datenschutz" className={linkClass}>

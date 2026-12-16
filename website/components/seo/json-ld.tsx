@@ -4,7 +4,7 @@
  * @module
  */
 
-import { SERVICES, SITE, SITE_URL } from "@/lib/site-config";
+import { PORTRAIT, SERVICES, SITE, SITE_URL } from "@/lib/site-config";
 import { type ReactElement } from "react";
 
 /** Schema.org description of the office as a local professional service. */
@@ -16,6 +16,7 @@ const business = {
   alternateName: SITE.shortName,
   description: SITE.description,
   url: SITE_URL,
+  image: `${SITE_URL}${PORTRAIT.src}`,
   telephone: SITE.phoneHref.replace("tel:", ""),
   email: SITE.email,
   address: {
@@ -35,6 +36,7 @@ const business = {
     "@type": "Person",
     name: SITE.owner,
     jobTitle: "Sachverständiger für Immobilienbewertung",
+    image: `${SITE_URL}${PORTRAIT.src}`,
     url: `${SITE_URL}/zur-person/`,
   },
   hasOfferCatalog: {
@@ -42,24 +44,18 @@ const business = {
     name: "Dienstleistungen",
     itemListElement: SERVICES.map((s) => ({
       "@type": "Offer",
-      itemOffered: { "@type": "Service", name: s.title, description: s.description, url: `${SITE_URL}/#${s.id}` },
+      itemOffered: {
+        "@type": "Service",
+        name: s.title,
+        description: s.description,
+        url: `${SITE_URL}/#${s.id}`,
+        image: `${SITE_URL}${s.image.src}`,
+      },
     })),
   },
 };
 
-/** Schema.org BreadcrumbList for the site navigation hierarchy. */
-const breadcrumb = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [{ "@type": "ListItem", position: 1, name: "Start", item: `${SITE_URL}/` }],
-};
-
-/** Injects the Schema.org JSON-LD structured data (business and breadcrumb) for SEO. */
+/** Injects the Schema.org JSON-LD structured data (business profile) for SEO. */
 export default function JsonLd(): ReactElement {
-  return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-    </>
-  );
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business) }} />;
 }

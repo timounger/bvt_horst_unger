@@ -18,18 +18,18 @@ export const metadata: Metadata = {
 };
 
 /** Shared Tailwind class string for the inline links on this page. */
-const linkClass = "inline-block py-1 text-brand-700 hover:underline dark:text-brand-300";
+const linkClass = "link-text inline-block py-1";
 /** Shared Tailwind class string for section headings. */
-const headingClass = "mt-10 text-2xl font-semibold text-slate-900 dark:text-white";
+const headingClass = "mt-10 text-2xl font-semibold text-neutral-900 dark:text-white";
 /** Shared Tailwind class string for body paragraphs. */
-const textClass = "mt-4 text-slate-700 dark:text-slate-300";
+const textClass = "mt-4 text-neutral-700 dark:text-neutral-300";
 
 /** Renders the privacy policy (Datenschutzerklärung) page. */
 export default function DatenschutzPage(): ReactElement {
   return (
     <section className="py-16">
       <div className="container-page max-w-3xl">
-        <h1 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        <h1 className="text-4xl font-bold tracking-tight text-neutral-900 dark:text-white sm:text-5xl">
           Datenschutzerklärung
         </h1>
         <p className={textClass}>
@@ -89,6 +89,21 @@ export default function DatenschutzPage(): ReactElement {
           Server. Wenn Sie mich per E-Mail oder Telefon kontaktieren, verarbeite ich Ihre Angaben zur Bearbeitung Ihrer
           Anfrage (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO). Die Daten werden gelöscht, sobald sie für den Zweck nicht
           mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
+        </p>
+        <p className={textClass}>
+          Über die Schaltfläche <strong>„Per WhatsApp anfragen&ldquo;</strong> können Sie mich auch per WhatsApp
+          erreichen. Die Schaltfläche ist ein einfacher Link: Erst wenn Sie darauf klicken, wird WhatsApp geöffnet und
+          eine Verbindung zu WhatsApp hergestellt. Anbieter ist die WhatsApp Ireland Limited, Merrion Road, Dublin 4,
+          D04 X2K5, Irland. Für die dort verarbeiteten Daten gilt die{" "}
+          <a
+            href="https://www.whatsapp.com/legal/privacy-policy-eea"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={linkClass}
+          >
+            Datenschutzrichtlinie von WhatsApp
+          </a>
+          . Wenn Sie vertrauliche Unterlagen senden möchten, nutzen Sie bitte E-Mail oder Telefon.
         </p>
 
         <h2 className={headingClass}>5. Reichweitenmessung (GoatCounter)</h2>

@@ -8,7 +8,7 @@ import GoatCounter from "@/components/analytics/goatcounter";
 import SiteChrome from "@/components/layout/site-chrome";
 import JsonLd from "@/components/seo/json-ld";
 import { ThemeProvider } from "@/components/theme/theme-provider";
-import { SITE, SITE_URL } from "@/lib/site-config";
+import { PORTRAIT, SITE, SITE_URL } from "@/lib/site-config";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { type ReactElement } from "react";
@@ -50,11 +50,13 @@ export const metadata: Metadata = {
     locale: "de_DE",
     url: SITE_URL,
     siteName: SITE.shortName,
+    images: [{ url: PORTRAIT.src, width: PORTRAIT.width, height: PORTRAIT.height, alt: PORTRAIT.alt }],
   },
   twitter: {
     card: "summary",
     title: DEFAULT_TITLE,
     description: SITE.description,
+    images: [PORTRAIT.src],
   },
   robots: { index: true, follow: true },
   category: "business",
@@ -77,7 +79,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#020617" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
   ],
 };
 
@@ -88,7 +90,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }): ReactElement {
   return (
     <html lang="de" className={inter.className} suppressHydrationWarning>
-      <body className="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <body className="bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <SiteChrome>{children}</SiteChrome>
         </ThemeProvider>

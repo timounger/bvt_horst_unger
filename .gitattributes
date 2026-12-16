@@ -1,5 +1,6 @@
-# Normalize line endings; shell hooks must stay LF, Windows batch files CRLF.
-* text=auto
+# Normalize line endings: LF in the working tree too (matches .editorconfig and
+# Prettier, even with core.autocrlf=true); Windows batch files stay CRLF.
+* text=auto eol=lf
 *.sh text eol=lf
 website/.husky/** text eol=lf
 *.bat text eol=crlf

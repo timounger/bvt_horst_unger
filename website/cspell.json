@@ -32,8 +32,8 @@
     "esnext",
     "gehostet",
     "Geoteck",
-    "goatcounter",
     "GOATCOUNTER",
+    "goatcounter",
     "Gutachterausschuss",
     "Gutachterausschusses",
     "Hochdorf",
@@ -45,10 +45,11 @@
     "Lageplan",
     "Lageplans",
     "Lagepläne",
+    "leistung",
     "leistungen",
     "Logfiles",
+    "Merrion",
     "navigations",
-    "Petrol",
     "Reichweitenmessung",
     "Rückstau",
     "starkregen",
@@ -60,6 +61,8 @@
     "Verkehrswertgutachten",
     "vermessung",
     "Vermessungstechnik",
-    "Wertgutachten"
+    "Wertgutachten",
+    "whatsapp",
+    "Whatsapp"
   ]
 }

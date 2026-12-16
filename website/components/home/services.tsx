@@ -22,28 +22,41 @@ export default function Services(): ReactElement {
     <section id="leistungen" className="scroll-mt-24 py-20">
       <div className="container-page">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-neutral-900 dark:text-white sm:text-4xl">
             Dienstleistungen
           </h2>
-          <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">
+          <p className="mt-4 text-lg text-neutral-600 dark:text-neutral-300">
             Von der Bewertung Ihrer Immobilie über die Planung bis zum Lageplan für den Bauantrag.
           </p>
         </div>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2">
-          {SERVICES.map(({ id, title, description }) => {
+          {SERVICES.map(({ id, title, description, image }) => {
             const Icon = SERVICE_ICONS[id] ?? House;
             return (
               <article
                 key={id}
                 id={id}
-                className="scroll-mt-24 rounded-2xl border-2 border-slate-300 bg-white p-6 shadow-sm transition hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:shadow-none dark:hover:shadow-slate-900"
+                className="flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border-2 border-neutral-300 bg-white shadow-sm transition hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-none dark:hover:shadow-neutral-900 lg:flex-row"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
-                  <Icon size={24} aria-hidden="true" />
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-56 w-full shrink-0 object-cover lg:h-auto lg:w-48"
+                />
+                <div className="p-6">
+                  <div className="flex items-start gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
+                      <Icon size={20} aria-hidden="true" />
+                    </span>
+                    <h3 className="pt-1.5 text-lg font-semibold text-neutral-900 dark:text-white">{title}</h3>
+                  </div>
+                  <p className="mt-3 text-neutral-600 dark:text-neutral-300">{description}</p>
                 </div>
-                <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">{title}</h3>
-                <p className="mt-2 text-slate-600 dark:text-slate-300">{description}</p>
               </article>
             );
           })}

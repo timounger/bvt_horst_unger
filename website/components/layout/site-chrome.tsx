@@ -1,24 +1,24 @@
 /**
- * Wraps pages in the shared site chrome (background, header, footer).
+ * Wraps pages in the shared site chrome (header, footer, WhatsApp button).
  *
  * @module
  */
 
 import { type ReactElement } from "react";
-import AnimatedBackground from "./animated-background";
 import Footer from "./footer";
 import Header from "./header";
+import WhatsappFab from "./whatsapp-fab";
 
-/** Wraps page content with the animated background, header and footer. */
+/** Wraps page content with the header, footer and WhatsApp button. */
 export default function SiteChrome({ children }: { children: React.ReactNode }): ReactElement {
   return (
     <>
-      <AnimatedBackground />
-      <div className="relative z-10 flex min-h-screen flex-col">
+      <div className="flex min-h-screen flex-col">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
       </div>
+      <WhatsappFab />
     </>
   );
 }

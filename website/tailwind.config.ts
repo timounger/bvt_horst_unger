@@ -6,19 +6,28 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Petrol: calm, technical tone for planning and surveying
-        brand: {
-          50: "#eefbfd",
+        // Red of the letterhead lines on the office's stationery
+        accent: "#ff0000",
+        // Petrol of the former design, kept only for the key badges in the hero
+        petrol: {
           100: "#d4f2f7",
           200: "#aee5ef",
-          300: "#76d1e3",
-          400: "#37b3cd",
-          500: "#1b97b3",
-          600: "#187996",
-          700: "#0f5f73",
           800: "#134e5f",
           900: "#144251",
-          950: "#072a36",
+        },
+        // Black and white: neutral greys without a blue tint
+        brand: {
+          50: "#fafafa",
+          100: "#f5f5f5",
+          200: "#e5e5e5",
+          300: "#d4d4d4",
+          400: "#a3a3a3",
+          500: "#737373",
+          600: "#525252",
+          700: "#262626",
+          800: "#171717",
+          900: "#0a0a0a",
+          950: "#000000",
         },
       },
       fontFamily: {

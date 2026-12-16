@@ -1,0 +1,23 @@
+# General
+*.log
+*.claude
+CLAUDE.md
+
+# Temporary drop folder for files handed over during development (photos, drawings)
+scratch/
+
+# website
+website/node_modules
+website/.next
+website/out
+website/build
+website/dist
+website/dist-app
+website/.env*.local
+website/.env
+website/.vercel
+website/.DS_Store
+website/*.log
+website/*.tsbuildinfo
+website/next-env.d.ts
+website/docs/api

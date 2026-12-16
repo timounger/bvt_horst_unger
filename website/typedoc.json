@@ -1,0 +1,38 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "BVT Horst Unger - API-Dokumentation",
+  "entryPoints": ["lib", "components"],
+  "entryPointStrategy": "expand",
+  "out": "docs/api",
+  "exclude": ["**/node_modules/**", "**/*.test.ts", "**/*.test.tsx"],
+  "excludeExternals": true,
+  "excludeInternal": true,
+  "skipErrorChecking": true,
+  "plugin": ["typedoc-material-theme"],
+  "themeColor": "#0f5f73",
+  "hideGenerator": true,
+  "searchInComments": true,
+  "navigationLinks": {
+    "Website": "https://www.bvt-unger.de"
+  },
+  "darkHighlightTheme": "github-dark",
+  "lightHighlightTheme": "github-light",
+  "highlightLanguages": [
+    "bash",
+    "console",
+    "css",
+    "html",
+    "javascript",
+    "json",
+    "jsonc",
+    "tsx",
+    "typescript",
+    "text",
+    "powershell"
+  ],
+  "validation": {
+    "notDocumented": true,
+    "invalidLink": true,
+    "notExported": true
+  }
+}

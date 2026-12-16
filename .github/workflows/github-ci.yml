@@ -75,11 +75,15 @@ jobs:
       - name: Unit tests
         run: npm run test
 
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
       - name: Build Next.js (static export)
         run: npm run build
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6
+        env:
+          # "/bvt_horst_unger" on the github.io project page, empty once a custom domain is set
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

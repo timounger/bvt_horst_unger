@@ -4,6 +4,7 @@
  * @module
  */
 
+import { withBasePath } from "@/lib/base-path";
 import { PORTRAIT, SITE } from "@/lib/site-config";
 import { Award, Briefcase, Landmark, Users } from "lucide-react";
 import type { Metadata } from "next";
@@ -50,7 +51,7 @@ export default function ZurPersonPage(): ReactElement {
 
         <div className="mt-10 grid gap-8 md:grid-cols-3 md:items-start">
           <img
-            src={PORTRAIT.src}
+            src={withBasePath(PORTRAIT.src)}
             alt={PORTRAIT.alt}
             width={PORTRAIT.width}
             height={PORTRAIT.height}

@@ -4,6 +4,7 @@
  * @module
  */
 
+import { withBasePath } from "@/lib/base-path";
 import { SITE } from "@/lib/site-config";
 import type { MetadataRoute } from "next";
 
@@ -16,14 +17,14 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${SITE.shortName} - ${SITE.legalName}`,
     short_name: SITE.shortName,
     description: SITE.claim,
-    start_url: "/",
+    start_url: withBasePath("/"),
     display: "standalone",
     background_color: "#ffffff",
     theme_color: "#171717",
     lang: "de-DE",
     icons: [
-      { src: "/img/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
-      { src: "/img/favicon.png", sizes: "180x180", type: "image/png", purpose: "any" },
+      { src: withBasePath("/img/icon.svg"), sizes: "any", type: "image/svg+xml", purpose: "any" },
+      { src: withBasePath("/img/favicon.png"), sizes: "180x180", type: "image/png", purpose: "any" },
     ],
   };
 }

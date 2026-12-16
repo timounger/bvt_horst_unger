@@ -4,6 +4,7 @@
  * @module
  */
 
+import { withBasePath } from "@/lib/base-path";
 import { LINE_END_ATTRIBUTE, VERTICAL_LINE_CLASS } from "@/lib/letterhead";
 import { PORTRAIT, SITE } from "@/lib/site-config";
 import { Award, MapPin } from "lucide-react";
@@ -46,7 +47,7 @@ export default function Hero(): ReactElement {
           {/* Crosses the header line and ends at the bottom of the portrait */}
           <span aria-hidden="true" className={HERO_LINE_CLASS} />
           <img
-            src={PORTRAIT.src}
+            src={withBasePath(PORTRAIT.src)}
             alt={PORTRAIT.alt}
             width={PORTRAIT.width}
             height={PORTRAIT.height}

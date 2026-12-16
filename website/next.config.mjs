@@ -9,9 +9,14 @@ try {
   gitCommit = (process.env.GITHUB_SHA ?? "unknown").slice(0, 7);
 }
 
+// Base path of a GitHub project page ("/bvt_horst_unger"); empty on the own
+// domain. Set by the CI from the configure-pages output, see lib/base-path.ts.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "export",
+  basePath,
   reactStrictMode: true,
   images: {
     unoptimized: true,

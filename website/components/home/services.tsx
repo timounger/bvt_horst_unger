@@ -4,6 +4,7 @@
  * @module
  */
 
+import { withBasePath } from "@/lib/base-path";
 import { SERVICES } from "@/lib/site-config";
 import { CloudRain, House, LandPlot, PencilRuler, type LucideIcon } from "lucide-react";
 import { type ReactElement } from "react";
@@ -40,7 +41,7 @@ export default function Services(): ReactElement {
                 className="flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border-2 border-neutral-300 bg-white shadow-sm transition hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-none dark:hover:shadow-neutral-900 lg:flex-row"
               >
                 <img
-                  src={image.src}
+                  src={withBasePath(image.src)}
                   alt={image.alt}
                   width={image.width}
                   height={image.height}

@@ -8,6 +8,7 @@ import GoatCounter from "@/components/analytics/goatcounter";
 import SiteChrome from "@/components/layout/site-chrome";
 import JsonLd from "@/components/seo/json-ld";
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import { withBasePath } from "@/lib/base-path";
 import { PORTRAIT, SITE, SITE_URL } from "@/lib/site-config";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
@@ -62,10 +63,10 @@ export const metadata: Metadata = {
   category: "business",
   icons: {
     icon: [
-      { url: "/img/icon.svg", type: "image/svg+xml" },
-      { url: "/img/favicon.png", type: "image/png" },
+      { url: withBasePath("/img/icon.svg"), type: "image/svg+xml" },
+      { url: withBasePath("/img/favicon.png"), type: "image/png" },
     ],
-    apple: "/img/favicon.png",
+    apple: withBasePath("/img/favicon.png"),
   },
   other: {
     "geo.region": "DE-BW",

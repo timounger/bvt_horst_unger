@@ -30,6 +30,21 @@ const config: Config = {
           950: "#000000",
         },
       },
+      // Entrance on page load (hero texts) and when switching to another page
+      keyframes: {
+        "fade-up": {
+          from: { opacity: "0", transform: "translateY(0.75rem)" },
+          to: { opacity: "1", transform: "none" },
+        },
+        "fade-in": {
+          from: { opacity: "0" },
+          to: { opacity: "1" },
+        },
+      },
+      animation: {
+        "fade-up": "fade-up 0.6s ease-out both",
+        "fade-in": "fade-in 0.3s ease-out both",
+      },
       fontFamily: {
         sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
       },

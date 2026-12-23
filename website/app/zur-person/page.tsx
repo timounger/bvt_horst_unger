@@ -4,6 +4,7 @@
  * @module
  */
 
+import Reveal from "@/components/effects/reveal";
 import { withBasePath } from "@/lib/base-path";
 import { PORTRAIT, SITE } from "@/lib/site-config";
 import { Award, Briefcase, Landmark, Users } from "lucide-react";
@@ -59,30 +60,33 @@ export default function ZurPersonPage(): ReactElement {
           />
           <ol className="space-y-4 md:col-span-2">
             {career.map(({ icon: Icon, title, text }) => (
-              <li
-                key={title}
-                className="flex gap-4 rounded-2xl border-2 border-neutral-300 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-none"
-              >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
-                  <Icon size={24} aria-hidden="true" />
-                </span>
-                <div>
-                  <h2 className="text-lg font-semibold text-neutral-900 dark:text-white">{title}</h2>
-                  <p className="mt-1 text-neutral-600 dark:text-neutral-300">{text}</p>
-                </div>
+              <li key={title}>
+                <Reveal>
+                  <div className="flex gap-4 rounded-2xl border-2 border-neutral-300 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-none">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
+                      <Icon size={24} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h2 className="text-lg font-semibold text-neutral-900 dark:text-white">{title}</h2>
+                      <p className="mt-1 text-neutral-600 dark:text-neutral-300">{text}</p>
+                    </div>
+                  </div>
+                </Reveal>
               </li>
             ))}
           </ol>
         </div>
 
-        <div className="mt-10 rounded-2xl border-l-4 border-brand-600 bg-brand-50 p-6 dark:bg-brand-900/30">
-          <p className="text-lg leading-relaxed text-neutral-700 dark:text-neutral-300">
-            Nun habe ich mich als Einzelunternehmer auf die Immobilienbewertung, die Bauplanung, die Vermessung und die
-            Starkregenberatung spezialisiert und unterstütze Sie gerne bei Ihren Projekten. Ich freue mich auf Ihre
-            Kontaktaufnahme.
-          </p>
-          <p className="mt-4 font-semibold text-neutral-900 dark:text-white">{SITE.owner}</p>
-        </div>
+        <Reveal>
+          <div className="mt-10 rounded-2xl border-l-4 border-brand-600 bg-brand-50 p-6 dark:bg-brand-900/30">
+            <p className="text-lg leading-relaxed text-neutral-700 dark:text-neutral-300">
+              Nun habe ich mich als Einzelunternehmer auf die Immobilienbewertung, die Bauplanung, die Vermessung und
+              die Starkregenberatung spezialisiert und unterstütze Sie gerne bei Ihren Projekten. Ich freue mich auf
+              Ihre Kontaktaufnahme.
+            </p>
+            <p className="mt-4 font-semibold text-neutral-900 dark:text-white">{SITE.owner}</p>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
